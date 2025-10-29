@@ -65,11 +65,12 @@ func newDomainRecordResource(d *schema.ResourceData) (*domainRecordResource, err
 		for i, rec := range records {
 			data := rec.(map[string]interface{})
 			t := data[recType].(string)
-			if strings.EqualFold(t, api.NSType) {
+			name := data[recName].(string)
+			if strings.EqualFold(t, api.NSType) && name == api.Ptr {
 				nsCount++
 			}
 			r.Records[i], err = api.NewDomainRecord(
-				data[recName].(string),
+				name,
 				t,
 				data[recData].(string),
 				data[recTTL].(int),
